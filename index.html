@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>goofy gfx bin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#06072a;--tray:#c0c0c0;--ink:#000;--hi:#fff;--sh:#808080;--yel:#ffd200;--pink:#ff2d9b;--lime:#7dff3a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;color:#e8e6ff;font:20px/1.25 "VT323",monospace;overflow-x:clip;
+  background-color:var(--sky);
+  background-image:
+    radial-gradient(1px 1px at 12px 9px,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 41px 33px,#ffe9a8 50%,transparent 51%),
+    radial-gradient(1px 1px at 27px 52px,#9fd0ff 50%,transparent 51%),
+    radial-gradient(1px 1px at 55px 18px,#fff 50%,transparent 51%),
+    linear-gradient(45deg,#0b0d3a 25%,transparent 25%,transparent 75%,#0b0d3a 75%),
+    linear-gradient(45deg,#0b0d3a 25%,transparent 25%,transparent 75%,#0b0d3a 75%);
+  background-size:64px 64px,64px 64px,64px 64px,64px 64px,32px 32px,32px 32px;
+  background-position:0 0,0 0,0 0,0 0,0 0,16px 16px}
+img{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+a{color:var(--yel)}
+.page{max-width:780px;margin:18px auto 40px;padding:0 10px}
+.tape{height:14px;background:repeating-linear-gradient(-45deg,var(--yel) 0 10px,#000 10px 20px);border:2px solid #000}
+.head{background:#000;border:3px ridge var(--yel);padding:18px 14px 14px;text-align:center}
+.head h1{margin:0;font:700 clamp(28px,6vw,46px)/1.05 "Silkscreen",monospace;letter-spacing:1px;
+  background:linear-gradient(#ff0040 0 16%,#ff8a00 16% 32%,#ffe600 32% 48%,#3dff6a 48% 64%,#2fb6ff 64% 80%,#b04dff 80%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(2px 2px 0 #fff) drop-shadow(-1px -1px 0 #444)}
+.head p{margin:8px 0 0;color:#cfc8ff}
+.head .rules{font-family:"Comic Neue",cursive;font-weight:700;font-size:16px;color:var(--pink);margin-top:10px}
+.ticker{overflow:hidden;white-space:nowrap;background:var(--pink);color:#000;border:2px solid #000;border-top:0;font:16px "Silkscreen",monospace;padding:3px 0}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 28s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0 4px}
+.b95{font:14px "Silkscreen",monospace;color:#000;background:var(--tray);text-decoration:none;padding:6px 10px;min-height:32px;cursor:pointer;
+  border:2px solid;border-color:var(--hi) #000 #000 var(--hi);box-shadow:inset -1px -1px 0 var(--sh)}
+.b95:active,.b95[aria-pressed=true]{border-color:#000 var(--hi) var(--hi) #000;box-shadow:inset 1px 1px 0 var(--sh);background:#b0b0b0}
+.b95:focus-visible{outline:2px dotted var(--yel);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:8px 0 16px;font-size:18px}
+section{margin:22px 0}
+.win{background:var(--tray);color:#000;border:2px solid;border-color:var(--hi) #000 #000 var(--hi);box-shadow:3px 3px 0 #000}
+.title{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 6px;
+  background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font:700 15px "Silkscreen",monospace}
+.title i{font-style:normal;font-weight:400;font-size:13px;color:#cfe6ff}
+.blurb{margin:8px 10px 0;font-size:19px;color:#202020}
+.shelf{display:flex;flex-wrap:wrap;gap:12px;padding:12px 10px 14px;align-items:flex-end}
+.shelf.center{justify-content:center}
+.it{display:flex;flex-direction:column;align-items:center;gap:5px;max-width:100%}
+.it .frame{padding:5px;background:#fff;border:2px solid;border-color:#000 var(--hi) var(--hi) #000;max-width:100%;overflow:auto}
+.it .frame img{max-width:none}
+.it .cap{font:13px "Silkscreen",monospace;color:#000;text-align:center;line-height:1.2}
+.it .cap b{display:block;font-weight:400;color:#4a4a4a;font-size:12px}
+.it button{font:12px "Silkscreen",monospace;padding:4px 8px;min-height:28px}
+.foot{text-align:center;margin-top:28px;font-size:18px;color:#b9b4ef}
+.counter{display:inline-flex;gap:2px;margin:6px 0;padding:3px;background:#000;border:2px inset #666}
+.counter span{font:700 18px "Silkscreen",monospace;color:var(--lime);background:#0a2a0a;padding:0 4px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--yel);color:#000;border:2px solid #000;
+  font:14px "Silkscreen",monospace;padding:8px 12px;box-shadow:3px 3px 0 #000;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.ticker span{animation:none;padding-left:8px}}
+@media (max-width:600px){body{font-size:18px}.shelf{justify-content:center}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="tape"></div>
+  <header class="head">
+    <h1>GOOFY GFX BIN</h1>
+    <p>banners, buttons, blinkies &amp; stamps, hand-pixeled fresh for ur homepage</p>
+    <p class="rules">~ take what u want. no hotlinking. a link back makes a raccoon happy ~</p>
+  </header>
+  <div class="ticker" aria-hidden="true"><span>*** NEW: 12 blinkies just dropped *** the moon has been freed *** beans remain powered *** this page best viewed at 3am in a dark room *** do not perceive the webmaster ***</span></div>
+  <div class="tape"></div>
+
+  <nav id="nav"></nav>
+  <div class="tools">
+    <span>zoom:</span>
+    <button class="b95" data-z="1" aria-pressed="true">1x</button>
+    <button class="b95" data-z="2" aria-pressed="false">2x</button>
+    <button class="b95" data-z="3" aria-pressed="false">3x</button>
+    <span id="count"></span>
+  </div>
+
+  <main id="bins"></main>
+
+  <div class="foot">
+    <div>u are visitor #</div>
+    <div class="counter" id="ctr"></div>
+    <div>(this counter is lying. it is a gif page, it cannot count)</div>
+    <p>click <b>copy code</b> under anything to grab its &lt;img&gt; tag</p>
+  </div>
+  <div class="tape"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const S = [
+  {id:"banners", t:"full banners", sub:"468x60 · 728x90 · 392x72 · 234x60", blurb:"the big boys. stick one at the top of ur page and pretend u have sponsors.", center:true, items:[
+    ["hot_single_raccoons_728x90","hot single raccoons"],
+    ["void_winner_468x60","void winner"],
+    ["punch_the_moon_468x60","punch the moon"],
+    ["bread_beads_or_beans_392x72","bread, beads or beans"],
+    ["despair_party_234x60","despair party"]]},
+  {id:"ads", t:"towers & squares", sub:"160x600 · 300x250 · 250x250 · 120x240 · 125x125 · 120x60", blurb:"sidebar ads for the left column of ur frameset.", items:[
+    ["telepathy_2000_160x600","telepathy 2000"],
+    ["is_your_pc_haunted_300x250","is ur pc haunted"],
+    ["searching_for_a_spoon_250x250","searching for a spoon"],
+    ["dizzy_for_your_protection_120x240","dizzy for ur protection"],
+    ["hello_can_i_eat_125x125","hello can i eat"],
+    ["download_more_feelings_120x60","download more feelings"]]},
+  {id:"stamps", t:"stamps", sub:"99x56", blurb:"deviantart-era stamps. collect them all, line them up in a scrollbox.", items:[
+    ["stamp_believe_in_the_moth_99x56","i believe in the moth"],
+    ["stamp_cereal_is_soup_99x56","cereal is soup"],
+    ["stamp_certified_goblin_99x56","certified goblin"],
+    ["stamp_dialup_love_language_99x56","dial-up love language"],
+    ["stamp_power_saving_mode_99x56","power saving mode"],
+    ["stamp_raccoon_rights_99x56","raccoon rights"],
+    ["stamp_too_many_tabs_99x56","too many tabs"],
+    ["stamp_up_til_4am_99x56","up til 4am"]]},
+  {id:"blinkies", t:"blinkies", sub:"150x20", blurb:"they blink. that's the whole thing. stack 'em in a sidebar.", items:[
+    ["blinkie_404_sleep_not_found_150x20","404 sleep not found"],
+    ["blinkie_beans_enthusiast_150x20","beans enthusiast"],
+    ["blinkie_cereal_is_soup_fight_me_150x20","cereal is soup"],
+    ["blinkie_certified_gremlin_150x20","certified gremlin"],
+    ["blinkie_do_not_perceive_me_150x20","do not perceive me"],
+    ["blinkie_emotionally_buffering_150x20","emotionally buffering"],
+    ["blinkie_i_ate_the_modem_150x20","i ate the modem"],
+    ["blinkie_i_survived_y2k_barely_150x20","survived y2k"],
+    ["blinkie_my_computer_is_haunted_150x20","computer is haunted"],
+    ["blinkie_professional_overthinker_150x20","pro overthinker"],
+    ["blinkie_running_on_2_battery_150x20","2% battery"],
+    ["blinkie_touched_grass_once_150x20","touched grass once"]]},
+  {id:"buttons", t:"88x31 buttons", sub:"88x31", blurb:"the currency of the old web. trade them with ur friends.", items:[
+    ["btn_born_to_nap_88x31","born to nap"],
+    ["btn_feel_nothing_4free_88x31","feel nothing 4 free"],
+    ["btn_i_ate_the_modem_88x31","i ate the modem"],
+    ["btn_best_viewed_crying_88x31","best viewed crying"],
+    ["btn_made_with_spite_88x31","made with spite"],
+    ["btn_outside_exe_not_found_88x31","outside.exe"],
+    ["btn_get_haunted_now_88x31","get haunted now"],
+    ["btn_world_is_my_room_88x31","world is my room"],
+    ["btn_this_site_contains_bees_88x31","contains bees"],
+    ["btn_under_construction_forever_88x31","under construction"],
+    ["btn_webmaster_is_a_raccoon_88x31","webmaster raccoon"],
+    ["btn_bean_powered_88x31","bean powered"],
+    ["btn_best_viewed_at_3am_88x31","best at 3am"],
+    ["btn_free_the_moon_88x31","free the moon"],
+    ["btn_handcoded_by_goblins_88x31","handcoded by goblins"],
+    ["btn_anti_outside_alliance_88x31","anti-outside"]]}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dims = f => { const m = f.match(/_(\d+)x(\d+)$/); return [+m[1], +m[2]]; };
+let total = 0;
+document.getElementById("nav").innerHTML = S.map(s => `<a class="b95" href="#${s.id}">${esc(s.t)}</a>`).join("");
+document.getElementById("bins").innerHTML = S.map(s => {
+  total += s.items.length;
+  return `<section id="${s.id}"><div class="win">
+    <div class="title"><span>${esc(s.t)} [${s.items.length}]</span><i>${esc(s.sub)}</i></div>
+    <p class="blurb">${esc(s.blurb)}</p>
+    <div class="shelf${s.center ? " center" : ""}">${s.items.map(([f, n]) => {
+      const [w, h] = dims(f);
+      return `<div class="it"><div class="frame"><img src="gfx/${f}.gif" width="${w}" height="${h}" data-w="${w}" data-h="${h}" alt="${esc(n)}" loading="lazy"></div>
+        <div class="cap">${esc(n)}<b>${w}x${h}</b></div>
+        <button class="b95" data-f="${f}" data-w="${w}" data-h="${h}" data-n="${esc(n)}">copy code</button></div>`;
+    }).join("")}</div></div></section>`;
+}).join("");
+document.getElementById("count").textContent = `${total} gfx in stock`;
+
+const ctr = document.getElementById("ctr");
+ctr.innerHTML = "0001337".split("").map(d => `<span>${d}</span>`).join("");
+
+const toast = document.getElementById("toast"); let tt;
+const say = m => { toast.textContent = m; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 1600); };
+
+document.getElementById("bins").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-f]"); if (!b) return;
+  const code = `<img src="${b.dataset.f}.gif" width="${b.dataset.w}" height="${b.dataset.h}" alt="${b.dataset.n}">`;
+  try { await navigator.clipboard.writeText(code); say("copied! paste it in ur html"); }
+  catch { say(code); }
+});
+
+const zb = [...document.querySelectorAll("button[data-z]")];
+const setZ = z => {
+  zb.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.z === String(z))));
+  document.querySelectorAll(".it img").forEach(i => { i.width = i.dataset.w * z; i.height = i.dataset.h * z; });
+};
+zb.forEach(b => b.addEventListener("click", () => setZ(+b.dataset.z)));
+}
+</script>
+</body>
+</html>
